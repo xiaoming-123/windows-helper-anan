@@ -1,0 +1,32 @@
+{
+  "name": "windows-helper",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Windows 桌面 AI 助手 / 桌宠：可插拔形象 + 本地优先大模型 + 语音 + 自然语言操控电脑",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit",
+    "tauri": "tauri",
+    "openclaw:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/openclaw-run.ps1 setup --non-interactive --accept-risk --mode local --workspace ./openclaw/workspace --skip-health",
+    "openclaw:gateway": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/openclaw-run.ps1 gateway run",
+    "openclaw:status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/openclaw-run.ps1 gateway status",
+    "openclaw:doctor": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/openclaw-run.ps1 doctor",
+    "openclaw:agent": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/openclaw-run.ps1 agent --agent main --message"
+  },
+  "dependencies": {
+    "pinia": "^2.2.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/cli": "^2.0.0",
+    "@vitejs/plugin-vue": "^5.1.0",
+    "openclaw": "^2026.6.10",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "vue-tsc": "^2.1.0"
+  }
+}

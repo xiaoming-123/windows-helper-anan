@@ -1,0 +1,32 @@
+---
+description: 全局架构、代码规范与安全约束
+alwaysApply: true
+---
+
+# 架构约束
+
+- **优先复用成熟开源**：系统操控复用 Windows-MCP / Terminator（UIA，非坐标点击）；形象用 Live2D/VRM 生态；语音用 sherpa-onnx/Whisper/Edge TTS。**不重复造轮子**，自研只做差异化封装与编排。
+- 能力一律以 **MCP 工具 / function-calling** 暴露给 LLM，**禁止 if-else 意图树**。
+- 长耗时/多步任务走 Agent 循环（规划→逐步执行→回填），状态可中断、可恢复。
+- 系统操控统一经 **权限网关**（见 tools-security 规则），任何工具调用不得绕过。
+- 本地优先：模型/语音/数据默认本地，用户未显式配置不得外发数据。
+- 前后端通过 Tauri command/event 通信；前端不直接执行系统操作。
+
+# 代码规范
+
+- Rust：`Result<T, E>` + `thiserror`/`anyhow`，禁止 `unwrap()`/`expect()` 进入生产路径（测试除外）。
+- 前端：仅 Composition API + `<script setup lang="ts">`，禁止 Options API；跨组件状态放 Pinia。
+- 错误必须可观测：工具执行失败要写审计日志并向用户给出可读原因。
+
+# 注释
+
+- 文件头说明职责，禁止写 AI 指令。
+- 业务逻辑中文，API/算法 English。
+- 不删除已有注释、日志、异常处理。
+
+# 安全（第一公民）
+
+- API Key / 凭据从环境变量或本地加密配置读取，**禁止硬编码**。
+- LLM 可执行脚本/操控系统属 **RCE 级能力**：默认最小权限，危险操作强制用户确认。
+- 用户/LLM 输入需校验与长度限制；路径/命令需经黑名单与白名单过滤。
+- MCP/HTTP 传输禁止通配 CORS，禁止未授权会话（参考 Windows-MCP RCE CVE 教训）。

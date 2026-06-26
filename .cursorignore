@@ -1,0 +1,37 @@
+﻿# 依赖 / 构建产物
+node_modules/
+dist/
+dist-ssr/
+.vite/
+src-tauri/target/
+
+# OpenClaw 运行时与会话
+openclaw/state/
+
+# 锁文件（体积大，对读源码帮助有限）
+package-lock.json
+
+# Tauri 由 icon.png 生成的多平台图标集（保留源图即可）
+src-tauri/icons/android/
+src-tauri/icons/ios/
+src-tauri/icons/icon.icns
+src-tauri/icons/icon.ico
+src-tauri/icons/*.png
+!src-tauri/icons/icon.png
+src-tauri/icons/Square*.png
+src-tauri/icons/StoreLogo.png
+
+# 日志
+*.log
+logs/
+
+# 本地 IDE 配置
+.vscode/
+.idea/
+
+# 运行时 / 临时
+*.mp3
+*.wav
+tmp/
+temp/
+.cache/

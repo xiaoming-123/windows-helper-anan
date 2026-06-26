@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="6" fill="#1a2332"/>
+  <!-- antenna -->
+  <line x1="16" y1="4" x2="16" y2="7" stroke="#b0b0b8" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="16" cy="3.5" r="1.8" fill="#00c8ff"/>
+  <!-- head shell -->
+  <circle cx="16" cy="13" r="8" fill="#e8e8ed" stroke="#c8c8d0" stroke-width="0.6"/>
+  <!-- face screen -->
+  <rect x="10" y="10" width="12" height="7" rx="2" fill="#1a1a1c"/>
+  <!-- glowing eyes -->
+  <circle cx="13" cy="13.5" r="2" fill="#00c8ff"/>
+  <circle cx="19" cy="13.5" r="2" fill="#00c8ff"/>
+  <!-- body -->
+  <rect x="9" y="20" width="14" height="9" rx="3" fill="#fafafa" stroke="#c8c8d0" stroke-width="0.6"/>
+  <!-- core indicator -->
+  <circle cx="16" cy="23.5" r="2.2" fill="#0066aa" stroke="#00b8ff" stroke-width="0.8"/>
+</svg>

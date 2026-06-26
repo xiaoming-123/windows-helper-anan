@@ -1,0 +1,24 @@
+---
+description: 前端形象渲染、桌宠窗与对话 UI 规范
+globs: src/**
+alwaysApply: false
+---
+
+# 形象渲染（可插拔）
+
+- 抽象 `AvatarRenderer` 接口：`load / playMotion / setExpression / lipSync / setFacing / hitRegion / onTouch`。
+- 默认实现：`AnanRenderer`（Canvas 2D 参数化骨架，iRobot 风蒸汽机器人）。
+- 可插拔适配器：Live2D（`pixi-live2d-display`）、精灵图、3D 等；不在业务层硬编码具体引擎。- 表情/动作由 LLM 输出的情感标签驱动（如 `<happy>`），与文本流解耦。
+- 不内置版权角色/模型，仅中性免费默认形象，用户自带（规避 Live2D 商用授权）。
+
+# 桌宠窗
+
+- 透明背景 + 全局置顶 + 可拖拽 + 可点击穿透 + 托盘控制，经 Tauri 窗口 API。
+- 提供 mini 浮窗与展开对话两种形态。
+
+# 组件与状态
+
+- 单文件 ≤300 行，超出拆子组件；仅 `<script setup lang="ts">`。
+- 跨组件状态放 Pinia；禁止组件 ref 存共享数据。
+- 后端事件（Agent 进度、工具确认、流式回复）经统一 hook（如 `useAgentStream`）分发，组件不直连 Tauri event。
+- 系统操作一律走后端 command，前端不直接碰文件/进程/脚本。

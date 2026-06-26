@@ -1,0 +1,21 @@
+---
+description: Rust 核（Tauri）编排、MCP 客户端与系统能力规范
+globs: src-tauri/**/*.rs
+alwaysApply: false
+---
+
+# 分层
+
+- `commands/`：暴露给前端的 Tauri command，仅做参数校验与转发，禁止写业务逻辑。
+- `agent/`：Agent 编排循环（LLM 调用 → 工具决策 → 权限 → 执行 → 回填）。
+- `tools/` + `mcp/`：工具实现与 MCP 客户端（连接 Windows-MCP/Terminator/文件系统）。
+- `security/`：权限评估、确认请求、审计写入。
+- `memory/` + `store/`：记忆与 SQLite 持久化。
+
+# 约定
+
+- 错误用 `Result<T, AppError>`（`thiserror`），跨边界用 `anyhow` 收口；禁止生产路径 `unwrap/expect`。
+- 异步用 `tokio`；长任务可取消（`CancellationToken`），进度经 Tauri event 推送前端。
+- 与前端事件命名 `agent://...`、`tool://...`，载荷 `serde` 强类型。
+- LLM Provider 统一 OpenAI 兼容 API（`chat`/`stream`/`tools`），本地与云端仅 endpoint/model/key 不同。
+- 任何工具执行必须经 `security` 网关，禁止在 `tools/` 内直接落地危险副作用。

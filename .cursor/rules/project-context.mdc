@@ -1,0 +1,52 @@
+---
+description: 项目定位、技术栈版本与领域模型
+alwaysApply: true
+---
+
+# Windows 桌面 AI 助手 / 桌宠
+
+一个常驻 Windows 桌面的 AI 助手：可插拔形象（Live2D / VRM / 3D / 精灵）+ 大模型对话 + 语音（ASR/TTS）+ 通过自然语言操控电脑（检索文件、打开程序、创建文件、执行脚本等）替代人工操作。
+
+核心心智模型：**LLM 大脑 + MCP 工具手脚 的 Agent 循环**。LLM 负责理解与决策，能力以「工具」形式暴露并经权限层执行，禁止为每个意图写死分支。
+
+## 目录结构
+
+| 路径 | 说明 |
+|------|------|
+| `src/` | Vue 3 + TS 前端（形象渲染、对话 UI、设置面板） |
+| `src-tauri/` | Rust 核（Agent 编排、权限/审计、MCP 客户端、系统能力） |
+| `sidecar/` | 本地推理子进程（语音 ASR/TTS 等，Python，可选） |
+| `docs/` | 设计与评审文档 |
+
+## 技术栈（严禁使用未列出版本）
+
+| 层级 | 技术 | 版本/说明 |
+|------|------|------|
+| 桌面框架 | Tauri | 2.x（透明置顶窗 / 托盘 / sidecar / updater） |
+| 核心语言 | Rust | 2021 edition, 稳定版工具链 |
+| 前端 | Vue / Pinia / Vite | 3.4.x / 2.x / 5.x，仅 `<script setup lang="ts">` |
+| 形象渲染 | pixi-live2d-display / Canvas 自绘 | Live2D 可插拔；默认 `AnanRenderer` |
+| LLM 接入 | OpenAI 兼容抽象 | 通用档：局域网 llama.cpp `192.168.0.72:8080/v1`；云端可切换 |
+| 语音 ASR | sherpa-onnx / Whisper.cpp | 本地优先；唤醒词 + VAD + 流式 |
+| 语音 TTS | Edge TTS（起步）/ 本地 TTS | 带口型同步 |
+| 工具/自动化 | MCP（Model Context Protocol） | 复用 Windows-MCP / Terminator，前置权限网关 |
+| 本地存储 | SQLite + 向量索引 | 本地优先，数据不外发（除非用户配置云） |
+
+## 核心领域模型
+
+| 实体 | 说明 |
+|------|------|
+| `Persona` | 人设/角色（System Prompt、性格、绑定形象） |
+| `AvatarProfile` | 形象配置（类型、模型路径、表情/动作映射） |
+| `Conversation` / `Message` | 会话与消息（含工具调用轨迹） |
+| `Tool` / `ToolCall` | 可调用能力定义与一次调用记录 |
+| `PermissionPolicy` / `ConsentRequest` | 权限策略与单次确认请求 |
+| `AuditLog` | 操作审计（工具/参数/结果/是否撤销） |
+| `Memory` | 记忆（短期会话 + 长期语义/情景/反思） |
+
+## 关键枚举
+
+- 工具风险级：`READ_ONLY | WRITE | EXECUTE | SYSTEM`
+- 同意策略：`AUTO | CONFIRM | DENY`
+- 消息角色：`USER | ASSISTANT | TOOL | SYSTEM`
+- 任务状态：`PLANNING | RUNNING | WAITING_CONSENT | DONE | FAILED | CANCELLED`

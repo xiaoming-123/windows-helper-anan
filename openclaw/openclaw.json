@@ -1,0 +1,117 @@
+{
+  "env": {
+    "LOCAL_LLM_API_KEY": "123456"
+  },
+  "agents": {
+    "list": [
+      {
+        "id": "desktop-helper",
+        "name": "Windows 桌宠助手"
+      }
+    ],
+    "defaults": {
+      "workspace": "./openclaw/workspace",
+      "model": {
+        "primary": "llama-cpp/Qwen3.5-9B-Q8_0.gguf"
+      },
+      "models": {
+        "llama-cpp/Qwen3.5-9B-Q8_0.gguf": {
+          "alias": "本地 Qwen"
+        }
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokens": 4096,
+        "reserveTokensFloor": 4096,
+        "keepRecentTokens": 4096
+      },
+      "bootstrapMaxChars": 4000,
+      "bootstrapTotalMaxChars": 8000,
+      "skipOptionalBootstrapFiles": ["SOUL.md", "HEARTBEAT.md"],
+      "memorySearch": {
+        "enabled": false
+      },
+      "experimental": {
+        "localModelLean": true
+      },
+      "contextLimits": {
+        "toolResultMaxChars": 8000
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "llama-cpp": {
+        "baseUrl": "http://192.168.0.72:8080/v1",
+        "apiKey": "${LOCAL_LLM_API_KEY}",
+        "api": "openai-completions",
+        "timeoutSeconds": 120,
+        "models": [
+          {
+            "id": "Qwen3.5-9B-Q8_0.gguf",
+            "name": "Qwen3.5 9B (llama.cpp)",
+            "reasoning": true,
+            "contextWindow": 32768,
+            "maxTokens": 2048
+          }
+        ]
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "port": 18789,
+    "bind": "loopback"
+  },
+  "tools": {
+    "profile": "full",
+    "exec": {
+      "host": "gateway",
+      "security": "allowlist",
+      "ask": "on-miss",
+      "timeoutSec": 120
+    },
+    "fs": {
+      "workspaceOnly": true
+    }
+  },
+  "skills": {
+    "limits": {
+      "maxSkillsInPrompt": 5,
+      "maxSkillsPromptChars": 4000
+    }
+  },
+  "mcp": {
+    "servers": {
+      "workspace-fs": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "a:\\work\\Local\\ai\\windows-helper\\openclaw\\workspace"
+        ]
+      }
+    }
+  },
+  "approvals": {
+    "exec": {
+      "enabled": true
+    }
+  },
+  "plugins": {
+    "entries": {
+      "memory-core": {
+        "config": {
+          "dreaming": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  }
+}

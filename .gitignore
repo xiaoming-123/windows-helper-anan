@@ -1,0 +1,68 @@
+# 依赖
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# Rust / Tauri
+src-tauri/target/
+**/*.rs.bk
+
+# 本地数据与配置
+*.local
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+
+# OpenClaw 运行时（配置 openclaw/openclaw.json 可提交）
+openclaw/state/
+openclaw/.env
+openclaw/workspace/.git/
+openclaw/openclaw.json.bak*
+openclaw/openclaw.json.last-good
+
+# 日志与调试
+*.log
+logs/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 测试与覆盖率
+coverage/
+*.tsbuildinfo
+
+# 缓存 / 临时
+.cache/
+.turbo/
+tmp/
+temp/
+*.tmp
+*.temp
+
+# TTS / 媒体运行时缓存（非项目资产）
+*.mp3
+*.wav
+
+# 实验素材目录（正式图标见 src-tauri/icons/）
+/assets/*
+!/assets/.gitkeep
+
+# IDE / 编辑器（本地配置，非项目源码）
+.vscode/
+.idea/
+*.swp
+*.suo
+*.user
+*.sln.docstates
+.cursor/projects/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
